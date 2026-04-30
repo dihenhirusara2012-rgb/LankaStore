@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Lanka Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#ff6000', secondary: '#f3ca03' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center font-sans p-4">
+
+    <div class="bg-white p-8 md:p-12 rounded-[40px] shadow-2xl w-full max-w-md border border-gray-100 fade-in">
+        <div class="text-center mb-10">
+            <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white font-bold text-3xl shadow-xl mx-auto mb-4 rotate-3">L</div>
+            <h1 class="font-display font-bold text-2xl">Admin <span class="text-primary">Login</span></h1>
+            <p class="text-gray-400 text-sm mt-2">Access restricted to Lanka Store owners only.</p>
+        </div>
+
+        <form id="login-form" class="space-y-6">
+            <div>
+                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 block">Admin Username</label>
+                <input type="text" id="username" required placeholder="admin" 
+                       class="w-full bg-gray-50 border-none p-4 rounded-2xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+            </div>
+            <div>
+                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 block">Password</label>
+                <input type="password" id="password" required placeholder="••••••••" 
+                       class="w-full bg-gray-50 border-none p-4 rounded-2xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+            </div>
+            
+            <button type="submit" class="w-full bg-primary hover:bg-orange-700 text-white py-4 rounded-2xl font-bold transition-all shadow-lg btn-shadow mt-4">
+                Enter Dashboard
+            </button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <a href="index.html" class="text-xs text-gray-400 hover:text-primary transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Store
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            // Updated credentials
+            if (user === 'admin' && pass === 'dihen2012@') {
+                localStorage.setItem('lanka_admin_auth', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

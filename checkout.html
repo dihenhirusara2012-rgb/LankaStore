@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Lanka Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff6000',
+                        secondary: '#f3ca03',
+                        'bg-main': '#f4f4f4',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-main min-h-screen font-sans pb-20">
+
+    <header class="bg-white shadow-sm border-b border-gray-100 py-4">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold">L</div>
+                <h1 class="font-display font-bold text-xl">Lanka<span class="text-primary">Store</span></h1>
+            </a>
+            <h2 class="text-gray-500 font-bold text-sm uppercase tracking-widest">Secure Checkout</h2>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+        <div class="grid lg:grid-cols-3 gap-8">
+            
+            <!-- Checkout Form -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <i class="lucide-user text-primary w-5 h-5"></i>
+                        Customer Information
+                    </h3>
+                    
+                    <form id="checkout-form" class="grid md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase mb-1 block">Full Name</label>
+                            <input type="text" id="cust-name" required placeholder="Dihen Hirusara" 
+                                   class="w-full bg-gray-50 border-none p-3 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 uppercase mb-1 block">Phone Number</label>
+                            <input type="tel" id="cust-phone" required placeholder="077 123 4567" 
+                                   class="w-full bg-gray-50 border-none p-3 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 uppercase mb-1 block">Payment Method</label>
+                            <select id="cust-payment" class="w-full bg-gray-50 border-none p-3 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none cursor-pointer">
+                                <option value="Cash on Delivery">Cash on Delivery</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Card Payment">Card Payment</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase mb-1 block">Delivery Address</label>
+                            <textarea id="cust-address" required rows="3" placeholder="No. 123, Galle Road, Colombo" 
+                                      class="w-full bg-gray-50 border-none p-3 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none resize-none"></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <i class="lucide-shopping-bag text-primary w-5 h-5"></i>
+                        Review Order
+                    </h3>
+                    <div id="checkout-items" class="space-y-4">
+                        <!-- Items loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 sticky top-24">
+                    <h3 class="text-lg font-bold mb-6">Order Summary</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between text-gray-500">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">Rs. 0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-500">
+                            <span>Delivery Fee</span>
+                            <span class="text-primary font-bold">Rs. 300</span>
+                        </div>
+                        <div class="border-t border-gray-100 pt-3 flex justify-between font-bold text-lg">
+                            <span>Total</span>
+                            <span id="summary-total" class="text-primary">Rs. 300</span>
+                        </div>
+                    </div>
+                    
+                    <button id="place-order-btn" class="w-full bg-primary hover:bg-orange-700 text-white py-4 rounded-2xl font-bold mt-8 transition-all shadow-lg btn-shadow flex items-center justify-center gap-2">
+                        Place Order Now
+                        <i class="lucide-arrow-right w-5 h-5"></i>
+                    </button>
+                    <p class="text-[10px] text-gray-400 text-center mt-4">
+                        By placing this order, you agree to our Terms and Conditions.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const DELIVERY_FEE = 300;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCheckout();
+            document.getElementById('place-order-btn').addEventListener('click', placeOrder);
+        });
+
+        function renderCheckout() {
+            const cart = JSON.parse(localStorage.getItem('lanka_cart')) || [];
+            const container = document.getElementById('checkout-items');
+            const subtotalEl = document.getElementById('summary-subtotal');
+            const totalEl = document.getElementById('summary-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 italic text-center py-8">Your cart is empty.</p>';
+                subtotalEl.textContent = 'Rs. 0';
+                totalEl.textContent = 'Rs. 0';
+                return;
+            }
+
+            let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            container.innerHTML = cart.map((item, index) => `
+                <div class="flex items-center justify-between gap-4 bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover shadow-sm">
+                        <div>
+                            <p class="text-xs font-bold text-gray-800 line-clamp-1">${item.name}</p>
+                            <p class="text-[10px] text-gray-400">Qty: 1</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-xs font-bold text-primary">Rs. ${item.price.toLocaleString()}</span>
+                        <button onclick="removeFromCheckout(${index})" class="text-gray-300 hover:text-red-500 transition-colors">
+                            <i class="lucide-x w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            subtotalEl.textContent = `Rs. ${subtotal.toLocaleString()}`;
+            totalEl.textContent = `Rs. ${(subtotal + DELIVERY_FEE).toLocaleString()}`;
+        }
+
+        function removeFromCheckout(index) {
+            let cart = JSON.parse(localStorage.getItem('lanka_cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('lanka_cart', JSON.stringify(cart));
+            renderCheckout();
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const address = document.getElementById('cust-address').value;
+            const payment = document.getElementById('cust-payment').value;
+            const cart = JSON.parse(localStorage.getItem('lanka_cart')) || [];
+
+            if (!name || !phone || !address) {
+                alert('Please fill in all customer information.');
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('Your cart is empty.');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const orders = JSON.parse(localStorage.getItem('lanka_orders')) || [];
+            const newOrder = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                customer: { name, phone, address, payment },
+                items: cart,
+                subtotal: subtotal,
+                deliveryFee: DELIVERY_FEE,
+                total: subtotal + DELIVERY_FEE,
+                status: 'Pending'
+            };
+
+            orders.unshift(newOrder);
+            localStorage.setItem('lanka_orders', JSON.stringify(orders));
+            localStorage.setItem('lanka_cart', JSON.stringify([]));
+
+            alert('Order placed successfully! Redirecting to home...');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
